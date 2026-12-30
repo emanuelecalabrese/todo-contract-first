@@ -103,5 +103,35 @@ VALUES ('T09 - version = 0', 0);
 INSERT INTO tasks (title, version)
 VALUES ('T10 - version = NULL', NULL);
 
+-- T11 - Non-existing parent_id
+-- EXPECTED: rejected
+-- CONSTRAINTS: tasks_parent_id_fkey
+
+\warn 'T11 | Non-existing parent_id | EXPECT: rejected'
+
+-- T12 - Task set as its own parent(UPDATE)
+-- EXPECTED: rejected
+-- CONSTRAINTS: tasks_parent_is_not_self
+
+\warn 'T12 | Task set as its own parent(UPDATE) | EXPECT: rejected'
+
+-- T13 - Delete parent with a three-level subtree
+-- EXPECTED: OK - Parent and all descendants deleted
+-- CONSTRAINTS: tasks_parent_id_fkey (ON DELETE CASCADE)
+
+\warn 'T13 | Delete parent with a three-level subtree | EXPECT: rejected'
+
+-- T14 - Cycle A -> B -> A
+-- EXPECTED: rejected
+
+\warn 'T14 | Cycle A -> B -> A | EXPECT: rejected'
+
+-- T15 - Title with a single tab
+-- EXPECTED: rejected
+-- CONSTRAINTS: tasks_title_is_not_empty
+
+\warn 'T15 | Title with a single tab | EXPECT: rejected'
+
+
 
 ROLLBACK;
