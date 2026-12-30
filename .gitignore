@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and local dumps
+*.log
+*.dump
+
+# Node / Angular (phase 3)
+node_modules/
+dist/
+.angular/
+
+# Python (phase 4)
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Playwright (phase 3)
+test-results/
+playwright-report/
