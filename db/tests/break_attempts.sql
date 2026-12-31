@@ -118,6 +118,17 @@ VALUES ('T11 - Non-existing parent_id', -1);
 
 \warn 'T12 | Task set as its own parent(UPDATE) | EXPECT: rejected'
 
+-- ARRANGE
+
+INSERT INTO tasks (title)
+VALUES ('T12 - self parent')
+RETURNING id;
+
+-- ACT
+
+UPDATE tasks SET parent_id = id 
+WHERE title = 'T12 - self parent';
+
 -- T13 - Delete parent with a three-level subtree
 -- EXPECTED: OK - Parent and all descendants deleted
 -- CONSTRAINTS: tasks_parent_id_fkey (ON DELETE CASCADE)
