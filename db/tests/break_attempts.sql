@@ -109,6 +109,9 @@ VALUES ('T10 - version = NULL', NULL);
 
 \warn 'T11 | Non-existing parent_id | EXPECT: rejected'
 
+INSERT INTO tasks (title, parent_id)
+VALUES ('T11 - Non-existing parent_id', -1);
+
 -- T12 - Task set as its own parent(UPDATE)
 -- EXPECTED: rejected
 -- CONSTRAINTS: tasks_parent_is_not_self
