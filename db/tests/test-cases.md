@@ -12,7 +12,7 @@
 | T08 | status NULL                              | negative | rejected                                                                  | tasks_status_not_null                        |   ✅        |
 | T09 | version = 0                              | negative | rejected                                                                  | tasks_version_is_positive                    |   ✅        |
 | T10 | version = NULL                           | negative | rejected                                                                  | tasks_version_not_null                       |   ✅        |
-| T11 | Non-existing parent_id                   | negative | rejected                                                                  | tasks_parent_id_fkey                         |             |
+| T11 | Non-existing parent_id                   | negative | rejected                                                                  | tasks_parent_id_fkey                         |   ✅        |
 | T12 | Task set as its own parent(UPDATE)       | negative | rejected                                                                  | tasks_parent_is_not_self                     |             |
 | T13 | Delete parent with a three-level subtree | positive | parent and all descendants deleted                                        | tasks_parent_id_fkey (ON DELETE CASCADE)     |             |
 | T14 | Cycle A -> B -> A                        | negative | rejected                                                                  |            —                                 |             |
