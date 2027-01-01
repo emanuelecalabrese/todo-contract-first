@@ -172,7 +172,37 @@ WHERE id IN (:p_id, :c1_id, :c2_id);
 -- T14 - Cycle A -> B -> A
 -- EXPECTED: rejected
 
-\warn 'T14 | Cycle A -> B -> A | EXPECT: rejected'
+\warn 'T14 | Cycle A -> B -> A | EXPECT: rejected | KNOWN ISSUE #1: accepted'
+
+-- ARRANGE
+
+-- PARENT TASK - A
+INSERT INTO tasks (title)
+VALUES ('T14 - A')
+RETURNING id AS a_id
+\gset
+
+-- CHILD TASK - B
+INSERT INTO tasks (title, parent_id)
+VALUES ('T14 - B', :a_id)
+RETURNING id AS b_id
+\gset
+
+-- PRECONDITION
+SELECT count(*) = 2 AS chain_created
+FROM tasks WHERE id IN (:a_id, :b_id);
+
+-- ACT
+UPDATE tasks SET parent_id = :b_id 
+WHERE title = 'T14 - A';
+
+-- ASSERT (known issue #1: cycles are accepted)
+SELECT EXISTS (
+    SELECT 1
+    FROM tasks a
+    JOIN tasks b ON a.parent_id = b.id
+    WHERE b.parent_id = a.id
+) AS cycle_exists;
 
 -- T15 - Title with a single tab
 -- EXPECTED: rejected

@@ -40,6 +40,14 @@ Then all the three sub-tasks will be deleted too.
 
 **Consequences.** One confirmed delete removes the whole subtree. This risk is accepted: the user is warned when open sub-tasks exist. A trash bin with timed purge is a possible future improvement, out of scope.
 
+### A -> B -> A CYCLE
+
+**Context.** Database accepts cycle because a `CHECK` cannot see different rows other than the one it is validating.
+
+**Decision.** Will be left unresolved from a database perspective since it is too expensive for a demo. Preventive actions will be take on both the server-side and the client-side.
+
+**Consequences.** Database will always have this flaw since it misses a trigger with a recursive CTE.
+
 ## DEVELOPMENT NOTES
 
 ### Task Status
