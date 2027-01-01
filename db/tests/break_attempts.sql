@@ -133,7 +133,41 @@ WHERE title = 'T12 - self parent';
 -- EXPECTED: OK - Parent and all descendants deleted
 -- CONSTRAINTS: tasks_parent_id_fkey (ON DELETE CASCADE)
 
-\warn 'T13 | Delete parent with a three-level subtree | EXPECT: rejected'
+\warn 'T13 | Delete parent with a three-level subtree | EXPECT: OK'
+
+-- ARRANGE
+
+-- PARENT TASK - FIRST LEVEL
+INSERT INTO tasks (title)
+VALUES ('T13 - First level')
+RETURNING id AS p_id
+\gset
+
+-- CHILD TASK - SECOND LEVEL
+INSERT INTO tasks (title, parent_id)
+VALUES ('T13 - Second level', :p_id)
+RETURNING id AS c1_id
+\gset
+
+-- CHILD TASK - THIRD LEVEL
+INSERT INTO tasks (title, parent_id)
+VALUES ('T13 - Third level', :c1_id)
+RETURNING id AS c2_id
+\gset
+
+-- PRECONDITION
+SELECT count(*) = 3 AS subtree_created
+FROM tasks WHERE id IN (:p_id, :c1_id, :c2_id);
+
+-- ACT
+DELETE FROM tasks WHERE id = :p_id
+RETURNING id,
+          title;
+
+-- ASSERT
+SELECT count(*) = 0 AS subtree_deleted
+FROM tasks
+WHERE id IN (:p_id, :c1_id, :c2_id);
 
 -- T14 - Cycle A -> B -> A
 -- EXPECTED: rejected
