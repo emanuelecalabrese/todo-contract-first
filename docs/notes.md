@@ -42,11 +42,13 @@ Then all the three sub-tasks will be deleted too.
 
 ### A -> B -> A CYCLE
 
-**Context.** Database accepts cycle because a `CHECK` cannot see different rows other than the one it is validating.
+**Context.** Database accepts cycle. A `CHECK` evaluates only the row being modified and PostgreSQL forbids subqueries inside one, so no constraint can detect a cycle. A recursive CTE that walks into one never terminates.
 
-**Decision.** Will be left unresolved from a database perspective since it is too expensive for a demo. Preventive actions will be take on both the server-side and the client-side.
+**Decision.** Not fixed at database level since the operation cannot be reached from the interface. Queries will use the `CYCLE` clause of `WITH RECURSIVE`. Preventive actions could be added on both the server-side and the client-side.
 
-**Consequences.** Database will always have this flaw since it misses a trigger with a recursive CTE.
+**Consequences.** Cycles can persist on data. Each recursive query must be written carefully. Pipeline in Phase 8 will write in the table and bypasses controls on BE and FE. A client-side control prevents the errors but not the input.
+
+**Alternatives considered.** A `BEFORE INSERT OR UPDATE` trigger with a recursive CTE walking the ancestor chain: works at any depth and cannot be bypassed, but costs a trigger function plus its tests. Materialized path or closure table makes cycles impossible by construction, at the price of more complex writes. Both disproportionate for a demo project.
 
 ## DEVELOPMENT NOTES
 
