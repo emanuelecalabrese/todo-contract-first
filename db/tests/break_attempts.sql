@@ -210,6 +210,10 @@ SELECT EXISTS (
 
 \warn 'T15 | Title with a single tab | EXPECT: rejected'
 
-
+INSERT INTO tasks (title)
+VALUES (E'\t')
+RETURNING id,
+          length(title) AS title_length,
+          title = E'\t' AS title_is_tab;
 
 ROLLBACK;
