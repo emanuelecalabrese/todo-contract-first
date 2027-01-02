@@ -16,4 +16,4 @@
 | T12 | Task set as its own parent(UPDATE)       | negative | rejected                                                                  | tasks_parent_is_not_self                     |   ✅        |
 | T13 | Delete parent with a three-level subtree | positive | parent and all descendants deleted                                        | tasks_parent_id_fkey (ON DELETE CASCADE)     |   ✅        |
 | T14 | Cycle A -> B -> A                        | negative | accepted                                                                  |            —                                 |   ⚠️        |
-| T15 | Title with a single tab                  | negative | rejected                                                                  | tasks_title_is_not_empty                     |             |
+| T15 | Title with a single tab                  | negative | rejected                                                                  | tasks_title_is_not_empty                     |   ⚠️        |
