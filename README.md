@@ -22,7 +22,7 @@ This command is executed with some parameter that you must adapt to your setup. 
 
 `psql -U postgres -d todo_dev -f db/tests/break_attempts.sql`
 
-This command runs the constraint test suite against the `tasks` table. The script configures itself with two `\set` commands: `ON_ERROR_STOP off`, so that an expected failure does not abort the run, and `ON_ERROR_ROLLBACK on`, which places an implicit `SAVEPOINT` before each statement so the transaction survives a failed one. The whole suite runs inside a transaction that ends with `ROLLBACK`, so it leaves no rows behind. The only thing that will survive the `ROLLBACK` is the sequence of the Ids.
+This command executes some tests that try to break the table created with the previous instruction. Note that the absence of the flag `ON_ERROR_STOP=1` since it is not useful during tests because I need to read all the errors, not only the first one. Also note that the rules written at point 2 are valid for this command too since you can have path and/or file names different from mine.
 
 ### 4. Database deletion
 
