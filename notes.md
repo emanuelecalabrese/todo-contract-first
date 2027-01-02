@@ -53,14 +53,9 @@ Other structures I've tought about were a lookup table or a native enumerable. B
 
 **Open point.** Think about enabling a text area to write the reason why that task is on hold.
 
-### Index on `parent_id`
-
-The index on `parent_id` is needed because in PostgreSQL a FK does not create an index on the referencing column. For example, each `DELETE` of a parent has to scan the whole table to find its children and to delete them. This is one of the cases in which an index improves performance (especially if a parent has many children).
-
 ## THINGS TO THINK ABOUT AND/OR TODO
 
 - Need an alignment test between the three lists (contract testing).
 - Transition in task status: a task can be moved from (for example) to do to wip and back. It is valid for all the status.
 - Need a warning if I try to complete a main task without completing all the sub-tasks. This warning says that the sub-tasks status will remain the same and that user must manually mark them as completed.
 - An ! will appear in case of a main task has one or more uncompleted sub-tasks. A tooltip that advertise the user will appear on mouse hover. I have to make sure that this tooltip appears even when user navigate with the keyboard. This will be a Playwright scenario.
-- Never show Ids like a progression on the front-end.
